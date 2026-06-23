@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Harsh Vardhan Singh — AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #23232e;
+    --accent: #7c5cfc;
+    --accent2: #c084fc;
+    --accent3: #38bdf8;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --highlight: #f1f0ff;
+    --green: #4ade80;
+    --yellow: #fbbf24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 64px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px clamp(1.5rem, 8vw, 8rem) 80px;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,92,252,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .orb2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%);
+    bottom: 0; left: 10%;
+    animation: orbFloat 11s ease-in-out infinite reverse;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--highlight);
+    margin-bottom: 0.3rem;
+  }
+
+  h1 .gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,92,252,0.4);
+  }
+
+  .btn-ghost {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-item .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-item .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 8rem);
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(124,92,252,0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--highlight);
+    line-height: 1.1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+
+  .contact-list li:hover { border-color: var(--accent); }
+
+  .contact-icon {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+  }
+
+  .contact-value {
+    font-size: 0.88rem;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(124,92,252,0.4);
+    transform: translateY(-3px);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-card-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tag.accent { background: rgba(124,92,252,0.12); border-color: rgba(124,92,252,0.4); color: var(--accent2); }
+  .tag.green { background: rgba(74,222,128,0.08); border-color: rgba(74,222,128,0.3); color: var(--green); }
+  .tag.blue { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.3); color: var(--accent3); }
+  .tag.yellow { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); color: var(--yellow); }
+
+  /* ─── PROJECTS ─── */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(124,92,252,0.04), transparent 40%);
+    pointer-events: none;
+  }
+
+  .project-card:hover {
+    border-color: rgba(124,92,252,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--highlight);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .project-tagline {
+    font-size: 0.88rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-family: 'Fraunces', serif;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .project-features li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .project-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+  }
+
+  .edu-item {
+    position: relative;
+    padding: 0 0 2.5rem 2rem;
+  }
+
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -0.4rem; top: 4px;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(124,92,252,0.6);
+  }
+
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-degree {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--highlight);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+
+  .edu-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .cert-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .cert-card:hover { border-color: rgba(124,92,252,0.4); }
+
+  .cert-icon {
+    width: 42px; height: 42px;
+    background: rgba(124,92,252,0.12);
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .cert-issuer {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-name {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achievement-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: linear-gradient(135deg, rgba(124,92,252,0.08), rgba(56,189,248,0.05));
+    border: 1px solid rgba(124,92,252,0.2);
+    border-radius: 12px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .achievement-num {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-shrink: 0;
+  }
+
+  .achievement-text h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--highlight);
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-text p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 3rem clamp(1.5rem, 8vw, 8rem);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+
+  .footer-brand span {
+    color: var(--accent);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 clamp(1.5rem, 8vw, 8rem);
+  }
+
+  /* ─── SCROLL FADE ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    h1 { font-size: 3rem; }
+    .hero-stats { gap: 2rem; }
+    .achievement-card { flex-direction: column; gap: 1rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">hvs.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-eyebrow">Final-year B.Tech · AIML · Greater Noida</div>
+
+  <h1>Harsh<br><span class="gradient-text">Vardhan</span><br>Singh</h1>
+
+  <p class="hero-subtitle">AI Engineer &amp; Full Stack Developer</p>
+
+  <p class="hero-desc">
+    Building intelligent, real-time systems at the intersection of deep learning and
+    software engineering. Specialising in computer vision, emotion-aware AI pipelines,
+    and scalable full-stack applications.
+  </p>
+
+  <div class="hero-cta">
+    <a href="mailto:singharshvardhan433@gmail.com" class="btn-primary">Get in Touch</a>
+    <a href="#projects" class="btn-ghost">View Projects</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">250+</span>
+      <span class="stat-label">Problems Solved</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2027</span>
+      <span class="stat-label">Graduation Year</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">AI/ML</span>
+      <span class="stat-label">Specialisation</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-tag">01 · About</span>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        I'm a final-year <strong>B.Tech Computer Science (AIML)</strong> student at G.L. Bajaj Institute
+        of Technology and Management, Greater Noida, with a strong foundation in Artificial
+        Intelligence, Machine Learning, and Full Stack Development.
+      </p>
+      <p>
+        My passion lies in building <strong>real-time deep learning systems</strong> — systems that perceive,
+        reason, and respond intelligently. From emotion-detection CNN pipelines to AI-driven
+        applications, I work where research meets production.
+      </p>
+      <p>
+        Beyond ML, I bring solid full-stack development skills using <strong>Python, JavaScript, HTML/CSS</strong>,
+        and modern tooling, allowing me to take ideas from model training all the way to deployed,
+        interactive applications.
+      </p>
+      <p>
+        I'm also an active competitive programmer — having solved <strong>250+ problems</strong> across
+        platforms — which keeps my algorithmic thinking sharp and my problem-solving instincts
+        well-honed.
+      </p>
+    </div>
+
+    <div class="fade-in">
+      <ul class="contact-list">
+        <li>
+          <span class="contact-icon">📧</span>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">singharshvardhan433@gmail.com</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon">📞</span>
+          <div>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+91 6307389284</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon">🔗</span>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/harsh-vardhan</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon">🐙</span>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/harsh-vardhan</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon">⚡</span>
+          <div>
+            <span class="contact-label">LeetCode</span>
+            <span class="contact-value">leetcode.com/harsh-vardhan</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon">📍</span>
+          <div>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Greater Noida / Prayagraj, India</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-tag">02 · Skills</span>
+    <h2 class="section-title">Technical Arsenal</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">⌨ Languages</div>
+      <div class="skill-tags">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">C++</span>
+        <span class="tag accent">JavaScript</span>
+        <span class="tag accent">SQL</span>
+        <span class="tag accent">HTML</span>
+        <span class="tag accent">CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">🧠 AI / ML</div>
+      <div class="skill-tags">
+        <span class="tag green">TensorFlow</span>
+        <span class="tag green">Deep Learning</span>
+        <span class="tag green">CNN</span>
+        <span class="tag green">Machine Learning</span>
+        <span class="tag green">Artificial Intelligence</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">📦 Frameworks &amp; Libraries</div>
+      <div class="skill-tags">
+        <span class="tag blue">OpenCV</span>
+        <span class="tag blue">NumPy</span>
+        <span class="tag blue">Pandas</span>
+        <span class="tag blue">Scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">🛠 Developer Tools</div>
+      <div class="skill-tags">
+        <span class="tag yellow">Git</span>
+        <span class="tag yellow">GitHub</span>
+        <span class="tag yellow">VS Code</span>
+        <span class="tag yellow">Vercel</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">💡 Core CS Concepts</div>
+      <div class="skill-tags">
+        <span class="tag">OOP</span>
+        <span class="tag">DSA</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">OS</span>
+        <span class="tag">CN</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">🤝 Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Communication</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Problem-Solving</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Creativity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-tag">03 · Projects</span>
+    <h2 class="section-title">What I've Built</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="project-card fade-in">
+    <div class="project-number">Project 01 · Deep Learning · Computer Vision</div>
+    <div class="project-title">Emotion-Aware Smart Music &amp; Environment System</div>
+    <div class="project-tagline">Real-time facial emotion detection that curates your world.</div>
+
+    <div class="project-stack">
+      <span class="tag accent">Python</span>
+      <span class="tag green">CNN</span>
+      <span class="tag blue">OpenCV</span>
+      <span class="tag green">TensorFlow</span>
+      <span class="tag green">Deep Learning</span>
+      <span class="tag yellow">Real-time Processing</span>
+    </div>
+
+    <ul class="project-features">
+      <li>
+        Built a real-time emotion detection pipeline that captures live facial expressions via webcam and processes them through a trained Convolutional Neural Network (CNN), achieving low-latency inference with minimal perceptible delay.
+      </li>
+      <li>
+        Classified user emotions into multiple discrete categories — happy, sad, angry, neutral, surprise, disgust, fear — with high accuracy using deep learning techniques and a carefully curated training dataset.
+      </li>
+      <li>
+        Implemented an intelligent music recommendation engine that dynamically selects and plays contextually appropriate music tracks in response to the detected emotional state of the user, creating a seamless, reactive experience.
+      </li>
+      <li>
+        Designed a fully integrated end-to-end pipeline spanning image capture → preprocessing → CNN inference → emotion classification → media playback, with architecture optimised for continuous real-time performance on consumer hardware.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <span class="section-tag">04 · Education</span>
+    <h2 class="section-title">Academic Journey</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="edu-timeline">
+    <div class="edu-item fade-in">
+      <div class="edu-year">2023 – 2027 (Current)</div>
+      <div class="edu-degree">B.Tech — Computer Science &amp; Engineering (AIML)</div>
+      <div class="edu-school">G.L. Bajaj Institute of Technology and Management</div>
+      <div class="edu-location">Greater Noida, Uttar Pradesh, India</div>
+    </div>
+
+    <div class="edu-item fade-in">
+      <div class="edu-year">2022</div>
+      <div class="edu-degree">Intermediate — Class XII (CBSE)</div>
+      <div class="edu-school">R.N. Public School</div>
+      <div class="edu-location">Prayagraj, Uttar Pradesh, India</div>
+    </div>
+
+    <div class="edu-item fade-in">
+      <div class="edu-year">2020</div>
+      <div class="edu-degree">High School — Class X (CBSE)</div>
+      <div class="edu-school">R.N. Public School</div>
+      <div class="edu-location">Prayagraj, Uttar Pradesh, India</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header fade-in">
+    <span class="section-tag">05 · Certifications</span>
+    <h2 class="section-title">Credentials</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🛡</div>
+      <div>
+        <div class="cert-issuer">Cisco · AICTE</div>
+        <div class="cert-name">Virtual Internship Program in Cybersecurity</div>
+        <div class="cert-date">Jun – Aug 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-name">Cybersecurity Essentials</div>
+        <div class="cert-date">Aug 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-name">Introduction to Cybersecurity</div>
+        <div class="cert-date">Aug 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🍃</div>
+      <div>
+        <div class="cert-issuer">MongoDB</div>
+        <div class="cert-name">Building AI Agents with MongoDB</div>
+        <div class="cert-date">Aug 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header fade-in">
+    <span class="section-tag">06 · Achievements</span>
+    <h2 class="section-title">Highlights</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="achievement-card fade-in">
+    <div class="achievement-num">250+</div>
+    <div class="achievement-text">
+      <h3>Competitive Programming Problems Solved</h3>
+      <p>
+        Consistently solved 250+ coding problems across multiple platforms including LeetCode and others,
+        demonstrating strong algorithmic thinking, data structure mastery, and real-world problem-solving
+        skills across topics like dynamic programming, graphs, trees, and binary search.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Harsh Vardhan Singh <span>·</span> AI/ML Engineer</div>
+  <div class="footer-copy">singharshvardhan433@gmail.com · +91 6307389284</div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
